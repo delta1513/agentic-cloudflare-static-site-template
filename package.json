@@ -24,16 +24,5 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "wrangler": "^4.168.0"
   },
-  "packageManager": "npm@12.2.3",
-  "overrides": {
-    "eslint": {
-      "minimatch": "^11.0.4"
-    },
-    "@eslint/config-array": {
-      "minimatch": "^11.0.4"
-    },
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.4"
-    }
-  }
+  "packageManager": "npm@12.2.3"
 }
