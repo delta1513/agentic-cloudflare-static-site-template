@@ -2,12 +2,12 @@
   "name": "agentic-cloudflare-static-site-template",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "verify": "cf deploy ./out --dry-run"
+    "preview": "next build && wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -19,10 +19,10 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.1.2",
-    "cf": "^1.4.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "wrangler": "^4.177.0"
   },
   "packageManager": "npm@12.2.3"
 }
