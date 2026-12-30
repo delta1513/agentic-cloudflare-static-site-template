@@ -25,4 +25,5 @@ This repo is meant to be an exceptionally lean implementation of this type of wo
 1. Set up the connection between Github and Cloudflare. This can be done by going to the Cloudflare Web console > Workers > Create application > Github. Then follow the prompts.
 2. Create a new Github repo by using this as a template.
 3. Go to the Cloudflare Web console > Workers > Create application > Github, and then pick your new repo.
-4. Follow the prompts, then enable the workers domain and your application will be live at `.workers.dev`!
+4. Set the build command to `npm run build`, the deploy command to `npx cf deploy ./out`, and the preview command to `npx cf previews deploy ./out`.
+5. Follow the prompts, then enable the workers domain and your application will be live at `.workers.dev`!

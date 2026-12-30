@@ -53,6 +53,11 @@ export default function Home() {
           &gt; Github, and then pick your new repo.
         </li>
         <li>
+          Set the build command to <code>npm run build</code>, the deploy
+          command to <code>npx cf deploy ./out</code>, and the preview command
+          to <code>npx cf previews deploy ./out</code>.
+        </li>
+        <li>
           Follow the prompts, then enable the workers domain and your
           application will be live at <code>.workers.dev</code>!
         </li>

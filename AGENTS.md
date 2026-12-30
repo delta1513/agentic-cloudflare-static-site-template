@@ -18,7 +18,7 @@ This repository is a template. It contains a hello-world Next.js app. The app bu
 
 The user copies this template to make a hobby project. Your task is to build the app that the user asks for. You start from this template.
 
-Cloudflare builds and deploys the site by itself. Cloudflare does this each time someone pushes to the `main` branch. No GitHub workflow is necessary. Do not add one.
+Cloudflare builds and deploys the site by itself. Cloudflare does this each time someone pushes to the `main` branch. No GitHub workflow is necessary. Do not add one. Do not deploy the site from this repository by hand.
 
 ### 1.1 Who is responsible for what
 
@@ -49,7 +49,8 @@ When you change the architecture, update this file in the same commit. Write the
 | Language | TypeScript |
 | Output | Static export (`output: "export"`) to the `out/` folder |
 | Host | A Cloudflare Worker that serves static assets |
-| Deploy tool | Wrangler (`wrangler.jsonc`) |
+| Worker configuration | `cloudflare.config.ts` |
+| Verification tool | Cloudflare CLI (`cf`). Use it to check that the site can deploy. |
 | Package manager | npm |
 
 TypeScript 7 runs side by side with TypeScript 6. In `package.json`, `typescript` is an alias to `@typescript/typescript6`, and `@typescript/native` is TypeScript 7 (it provides the `tsc` command). This is needed because typescript-eslint does not yet support TypeScript 7 (see typescript-eslint issue 10940). Do not change this alias until typescript-eslint supports TypeScript 7.
@@ -65,12 +66,13 @@ The Next.js version in this repository is new. It has breaking changes. Your tra
 | `app/page.tsx` | The home page |
 | `app/globals.css` | Global CSS |
 | `next.config.ts` | Sets `output: "export"` and `images.unoptimized` |
-| `wrangler.jsonc` | Tells Cloudflare the Worker name, the build command, and the asset folder |
+| `cloudflare.config.ts` | Tells Cloudflare the Worker name, the compatibility date, and how to serve the static files |
 | `package.json` | Scripts and dependencies |
 | `package-lock.json` | Locked dependency versions. Commit it. |
 | `tsconfig.json` | TypeScript settings. The `@/*` alias points to the repository root. |
 | `eslint.config.mjs` | Lint rules |
 | `out/` | Build output. Git ignores it. Do not edit it. |
+| `.cloudflare/` | Output of the `cf` command. Git ignores it. Do not edit it. |
 
 ## 4. Commands
 
@@ -80,17 +82,18 @@ The Next.js version in this repository is new. It has breaking changes. Your tra
 | `npm run dev` | Start the local dev server |
 | `npm run build` | Build the static site to `out/` |
 | `npm run lint` | Run ESLint |
-| `npm run preview` | Build, then serve `out/` with `wrangler dev` |
-| `npm run deploy` | Deploy by hand with `wrangler deploy` |
+| `npm run verify` | Check that `out/` can deploy. This does not upload anything. Run `npm run build` first. |
 
-Cloudflare runs `npm run build`. The `build.command` field in `wrangler.jsonc` sets this command. Do not remove that field.
+The build command and the deploy command that Cloudflare runs are in the Cloudflare dashboard. They are not in this repository. See section 11.2.
+
+Always give the `./out` folder to `cf deploy`. Do not run `cf dev`, `cf build`, `cf init`, or `cf migrate`. These commands can try to replace the Next.js build with a different build tool.
 
 ## 5. How to start a new project from this template
 
 Do these steps in order.
 
 1. Choose a project name. Use lowercase letters, numbers, and hyphens.
-2. Set `name` in `wrangler.jsonc` to the project name.
+2. Set `worker.name` in `cloudflare.config.ts` to the project name.
 3. Set `name` in `package.json` to the project name.
 4. Update `title` and `description` in `app/layout.tsx`.
 5. Update `README.md` for the new project.
@@ -99,7 +102,7 @@ Do these steps in order.
 8. Do the checks in section 9.
 9. Commit and push. See section 10.
 
-The `name` in `wrangler.jsonc` must be the same as the Worker name in Cloudflare. If the names are different, the Cloudflare build fails. Tell the user the name that you chose.
+The `worker.name` in `cloudflare.config.ts` must be the same as the Worker name in Cloudflare. If the names are different, the Cloudflare build can fail. Tell the user the name that you chose.
 
 ## 6. What the static export can and cannot do
 
@@ -138,13 +141,13 @@ To store data between visits, use `localStorage` in a Client Component. To load 
 - Put static files, such as images and fonts, in a `public/` folder at the repository root. Create the folder if it does not exist. Next.js copies these files to `out/`. Refer to them with a path that starts with `/`.
 - Add a page with a new folder in `app/`. The folder contains a `page.tsx` file. The folder name is the URL path.
 - Add a `not-found.tsx` file in `app/` to change the 404 page. Cloudflare serves `404.html` for unknown URLs.
-- Use `next/link` for links between pages. Cloudflare serves `/about` and `/about/` correctly. The `html_handling` setting in `wrangler.jsonc` controls this.
+- Use `next/link` for links between pages. Cloudflare serves `/about` and `/about/` correctly. The `htmlHandling` setting in `cloudflare.config.ts` controls this.
 - Use a Client Component when the code needs state, effects, event handlers, or browser APIs.
 - Do not use Node.js APIs in code that runs in the browser.
 - Do not add a database, an API server, or secret keys. A static site cannot keep a secret.
 - To use Tailwind CSS, install `tailwindcss` and `@tailwindcss/postcss`. Create `postcss.config.mjs` with the `@tailwindcss/postcss` plugin. Add `@import "tailwindcss";` to `app/globals.css`.
-- Keep `wrangler.jsonc` valid. Keep `assets.directory` set to `./out`. Keep `not_found_handling` set to `404-page`.
-- Update `compatibility_date` in `wrangler.jsonc` only if a Cloudflare feature needs a newer date.
+- Keep `cloudflare.config.ts` valid. Keep `notFoundHandling` set to `404-page`. Do not add an `entrypoint`. This site has no server code.
+- Update `compatibilityDate` in `cloudflare.config.ts` only if a Cloudflare feature needs a newer date.
 - Do not use `next start`. It does not work with a static export.
 - Add a new dependency only if the user needs it. Run `npm install <package>`. Commit the changed `package-lock.json`.
 
@@ -162,10 +165,8 @@ Do these checks in order. Fix each problem before you go to the next check.
 
 1. Run `npm run lint`. It must pass.
 2. Run `npm run build`. It must pass, and `out/index.html` must exist.
-3. Run `npx wrangler deploy --dry-run`. It must show that it read the files from the assets folder.
-4. Run `git status`. Make sure that no `out/`, `node_modules/`, `.env`, or `.wrangler/` files are staged.
-
-Optional: run `npm run preview` and open the local address. This shows the site in the Workers runtime. If you cannot open a browser, skip this step.
+3. Run `npm run verify`. This is a dry run. It must pass, and it must show that it read the files from the assets folder.
+4. Run `git status`. Make sure that no `out/`, `node_modules/`, `.env`, or `.cloudflare/` files are staged.
 
 ## 10. Git rules
 
@@ -198,8 +199,15 @@ You cannot do these steps. The user does them one time. Tell the user about them
 3. Click Create application.
 4. Choose GitHub.
 5. Select the repository. Follow the prompts.
-6. Make sure that the Worker name is the same as `name` in `wrangler.jsonc`.
-7. Leave the build command and the deploy command as the defaults, unless the user has a reason to change them. The repository files already set the build.
+6. Make sure that the Worker name is the same as `worker.name` in `cloudflare.config.ts`.
+7. Set these commands. The default commands do not read `cloudflare.config.ts`.
+
+   | Setting | Value |
+   | --- | --- |
+   | Build command | `npm run build` |
+   | Deploy command | `npx cf deploy ./out` |
+   | Preview command | `npx cf previews deploy ./out` |
+
 8. Save and deploy.
 
 ### 11.3 Make the site public
@@ -219,11 +227,12 @@ Each push to `main` starts a new build and deploy. The build log is in the Worke
 
 | Problem | Cause and fix |
 | --- | --- |
-| The Cloudflare build fails with a name error | The Worker name in Cloudflare is different from `name` in `wrangler.jsonc`. Make the two names the same. |
+| The Cloudflare build fails with a name error | The Worker name in Cloudflare is different from `worker.name` in `cloudflare.config.ts`. Make the two names the same. |
+| The Cloudflare build ignores `cloudflare.config.ts`, or it opens a configuration pull request | The build settings in Cloudflare use the default commands. Set the commands in section 11.2. The user can change them in the Worker, under Settings, then Build. |
 | The Cloudflare build cannot find a package | `package-lock.json` is not committed, or it is out of date. Run `npm install` and commit the file. |
 | `npm run build` fails on a server feature | The code uses a feature from the second list in section 6. Remove it. |
 | A dynamic route fails in the build | Add `generateStaticParams()` to the route. |
 | `window is not defined` | Code that uses `window` runs on the server. Move it into `useEffect` in a Client Component. |
-| The site shows the 404 page for a valid URL | Check that `out/` contains the page. Check `html_handling` in `wrangler.jsonc`. |
+| The site shows the 404 page for a valid URL | Check that `out/` contains the page. Check `htmlHandling` in `cloudflare.config.ts`. |
 | An image does not load | Put the file in `public/`. Use a path that starts with `/`. |
 | The site shows old content | Wait for the Cloudflare build to finish. Then reload with the cache cleared. |

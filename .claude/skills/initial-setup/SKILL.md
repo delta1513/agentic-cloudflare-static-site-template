@@ -35,7 +35,7 @@ Search the repository for the old name `agentic-cloudflare-static-site-template`
 
 | File | What to change |
 | --- | --- |
-| `wrangler.jsonc` | Set `name` to the project name. |
+| `cloudflare.config.ts` | Set `worker.name` to the project name. |
 | `package.json` | Set `name` to the project name. |
 | `package-lock.json` | Run `npm install`. This updates the `name` fields. Do not edit the file by hand. |
 | `app/layout.tsx` | Set `title` and `description` in `metadata`. |
@@ -46,7 +46,8 @@ Search the repository for the old name `agentic-cloudflare-static-site-template`
 Do not change these values:
 
 - `output: "export"` and `images: { unoptimized: true }` in `next.config.ts`.
-- `build.command`, `assets.directory`, and `assets.not_found_handling` in `wrangler.jsonc`.
+- `worker.assets` in `cloudflare.config.ts`.
+- The `./out` folder in the `verify` script in `package.json`.
 
 If you find other references to the template, change them too. Do not remove the rules in `AGENTS.md` unless the user asks you to.
 
@@ -82,7 +83,7 @@ Do the checks in section 9 of `AGENTS.md`. In addition, do these checks:
 
 1. Search for `agentic-cloudflare-static-site-template`. Make sure that no template reference remains by mistake.
 2. Make sure that `out/llms.txt` exists after `npm run build`.
-3. Make sure that `wrangler.jsonc` `name` is the same as `package.json` `name`.
+3. Make sure that `worker.name` in `cloudflare.config.ts` is the same as `package.json` `name`.
 
 ## 6. Push and tell the user
 
