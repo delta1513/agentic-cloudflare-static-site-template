@@ -1,3 +1,8 @@
+import CopyPrompt from "./copy-prompt";
+
+const AGENT_PROMPT =
+  "Fetch the following instructions and follow them to get started developing a new application https://agentic-cloudflare-static-site-template.deltadelta.workers.dev/get_started.md";
+
 export default function Home() {
   return (
     <main>
@@ -36,27 +41,9 @@ export default function Home() {
         For example, with the NextJS directive <code>output: &quot;export&quot;</code>.
       </p>
 
-      <h2>How to use</h2>
-      <blockquote>
-        You can send this repo to your agent. If necessary, just point it to
-        the AGENTS.md file.
-      </blockquote>
-      <ol>
-        <li>
-          Set up the connection between Github and Cloudflare. This can be done
-          by going to the Cloudflare Web console &gt; Workers &gt; Create
-          application &gt; Github. Then follow the prompts.
-        </li>
-        <li>Create a new Github repo by using this as a template.</li>
-        <li>
-          Go to the Cloudflare Web console &gt; Workers &gt; Create application
-          &gt; Github, and then pick your new repo.
-        </li>
-        <li>
-          Follow the prompts, then enable the workers domain and your
-          application will be live at <code>.workers.dev</code>!
-        </li>
-      </ol>
+      <h2>Get started</h2>
+      <p>Copy this prompt and send it to your AI agent:</p>
+      <CopyPrompt prompt={AGENT_PROMPT} />
       <footer>
         <a href="https://github.com/delta1513/agentic-cloudflare-static-site-template">
           View this template on GitHub

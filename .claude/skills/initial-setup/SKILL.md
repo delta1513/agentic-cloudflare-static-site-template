@@ -40,6 +40,8 @@ Search the repository for the old name `agentic-cloudflare-static-site-template`
 | `package-lock.json` | Run `npm install`. This updates the `name` fields. Do not edit the file by hand. |
 | `app/layout.tsx` | Set `title` and `description` in `metadata`. |
 | `app/page.tsx` | Replace the template text with the home page of the new project. Remove the text about the template, its rationale, its limitations, and how to use it. Remove the footer link to the template repository. |
+| `app/copy-prompt.tsx` | Delete the file, unless the new project needs it. Delete the `.prompt` styles in `app/globals.css` too. |
+| `public/get_started.md` | Delete the file. It is only for the template. |
 | `README.md` | Rewrite the file for the new project. Remove the link to the template demo. Remove the template text. Add what the project does and how to run it. |
 | `public/llms.txt` | Rewrite the file. See section 4. |
 

@@ -63,7 +63,10 @@ The Next.js version in this repository is new. It has breaking changes. Your tra
 | `app/` | Pages and layouts (App Router) |
 | `app/layout.tsx` | Root layout and page metadata |
 | `app/page.tsx` | The home page |
+| `app/copy-prompt.tsx` | The box on the home page that shows the agent prompt and its copy button |
 | `app/globals.css` | Global CSS |
+| `public/get_started.md` | Instructions for AI agents. The prompt on the home page points to this file. The site serves it at `/get_started.md`. |
+| `public/llms.txt` | Summary of the site for AI agents |
 | `next.config.ts` | Sets `output: "export"` and `images.unoptimized` |
 | `wrangler.jsonc` | Tells Cloudflare the Worker name, the build command, and the asset folder |
 | `package.json` | Scripts and dependencies |

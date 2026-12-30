@@ -6,8 +6,9 @@ This site is built from a template meant to be used by AI agents. It has no serv
 
 ## Docs
 
+- [Get started](/get_started.md): Short instructions for an agent that starts a new application from this template
 - [AGENTS.md](https://raw.githubusercontent.com/delta1513/agentic-cloudflare-static-site-template/main/AGENTS.md): Instructions for agents - stack, commands, what the static export can and cannot do, pre-push checks, and Cloudflare setup
-- [Home page](/): Overview of the template, its rationale, limitations, and setup steps
+- [Home page](/): Overview of the template, its rationale, limitations, and a prompt to give to an AI agent
 
 ## Source
 
